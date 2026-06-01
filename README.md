@@ -14,7 +14,9 @@ Portfolio website for the khcode software development team.
 ## Deploy to Netlify
 
 1. Import the repository into Netlify.
-2. Deploy using the committed `netlify.toml`.
-3. Confirm form detection is enabled in the Netlify dashboard so the contact form appears as `contact`.
+2. Create a Telegram bot with BotFather and add it to the chat that should receive inquiries.
+3. Add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the Netlify environment variables.
+4. Deploy using the committed `netlify.toml`.
 
-Netlify runs `npm run build` and publishes `dist`.
+Netlify runs `npm run build`, publishes `dist`, and routes contact requests through the
+`send-contact` function so the Telegram bot token is never included in the browser bundle.

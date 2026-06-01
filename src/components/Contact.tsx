@@ -2,6 +2,7 @@ import { Send } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { sendContactMessage } from '../services/contact';
 
 export function Contact() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -11,18 +12,9 @@ export function Contact() {
     setSubmitStatus('sending');
 
     const form = event.currentTarget;
-    const body = new URLSearchParams();
-    new FormData(form).forEach((value, key) => body.append(key, String(value)));
 
     try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
-      });
-
-      if (!response.ok) throw new Error('Form submission failed');
-
+      await sendContactMessage(form);
       form.reset();
       setSubmitStatus('success');
     } catch {
@@ -53,49 +45,61 @@ export function Contact() {
           className="bg-white/50 dark:bg-white/5 backdrop-blur-sm border border-slate-200 dark:border-white/10 p-8 md:p-12 rounded-2xl transition-colors duration-300 shadow-sm dark:shadow-none"
         >
           <form
-            name="contact"
             method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
+            action="/api/contact"
             className="space-y-6"
             onSubmit={handleSubmit}
           >
-            <input type="hidden" name="form-name" value="contact" />
             <p className="hidden">
               <label>
-                Do not fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                Do not fill this out: <input name="botField" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-300">Name</label>
+                <label htmlFor="companyName" className="text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-300">Company Name</label>
                 <input 
                   type="text" 
-                  id="name" 
-                  name="name"
+                  id="companyName"
+                  name="companyName"
                   required
+                  maxLength={120}
                   className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-white/20 transition-all duration-300"
-                  placeholder="John Doe"
+                  placeholder="Your company"
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-300">Email</label>
+                <label htmlFor="phone" className="text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-300">Phone</label>
                 <input 
-                  type="email" 
-                  id="email" 
-                  name="email"
+                  type="tel"
+                  id="phone"
+                  name="phone"
                   required
+                  maxLength={40}
                   className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-white/20 transition-all duration-300"
-                  placeholder="john@example.com"
+                  placeholder="+855 12 345 678"
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <label htmlFor="message" className="text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-300">Project Details</label>
-              <textarea 
-                id="message" 
-                name="message"
+              <label htmlFor="email" className="text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-300">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
                 required
+                maxLength={254}
+                className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-white/20 transition-all duration-300"
+                placeholder="hello@company.com"
+              />
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="projectDescription" className="text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-300">Project Description</label>
+              <textarea 
+                id="projectDescription"
+                name="projectDescription"
+                required
+                maxLength={3000}
                 rows={5}
                 className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-white/20 transition-all duration-300 resize-none"
                 placeholder="Tell us about your requirements..."
