@@ -3,17 +3,17 @@ import { Github, Linkedin, Mail } from 'lucide-react';
 
 const team = [
   {
-    name: 'Sokha R.',
+    name: 'Sotheara.',
     role: 'Lead Architect',
-    bio: '10+ years shaping scalable infrastructures and backend systems.',
+    bio: '9+ years full stack development experience. a passionate teacher.',
     initials: 'SR',
     color: 'bg-[#E52521]', // Mario Red
     textColor: 'text-white border-white',
     iconHover: 'hover:text-amber-200'
   },
   {
-    name: 'Vanneth T.',
-    role: 'Frontend Lead',
+    name: 'Chanmila.',
+    role: 'DevOps Engineer',
     bio: 'Passionate about pixel-perfect UIs and smooth user experiences.',
     initials: 'VT',
     color: 'bg-[#43B047]', // Luigi Green
@@ -21,7 +21,7 @@ const team = [
     iconHover: 'hover:text-yellow-200'
   },
   {
-    name: 'Channary K.',
+    name: 'Bunhong.',
     role: 'Full Stack Developer',
     bio: 'Bridging the gap between databases and dynamic frontends.',
     initials: 'CK',
@@ -30,8 +30,8 @@ const team = [
     iconHover: 'hover:text-slate-700'
   },
   {
-    name: 'Piseth M.',
-    role: 'DevOps Engineer',
+    name: 'Len.',
+    role: 'Full Stack and Mobile Developer',
     bio: 'Ensuring our deployments are resilient, automated, and secure.',
     initials: 'PM',
     color: 'bg-[#00439C]', // Mario Blue
